@@ -1,0 +1,16 @@
+<% layout('layouts/main') -%>
+<section class="page-header"><div class="container"><h1><%= post.title %></h1><p><i class="far fa-calendar"></i> <%= new Date(post.created_at).toLocaleDateString('en-NG',{year:'numeric',month:'long',day:'numeric'}) %> &bull; By <%= post.author %></p></div></section>
+<section class="section"><div class="container">
+  <div class="blog-detail-layout">
+    <article class="blog-detail">
+      <% if(post.cover_image) { %><img src="<%= post.cover_image %>" alt="<%= post.title %>" class="blog-cover"><% } %>
+      <div class="blog-content"><%- post.content %></div>
+    </article>
+    <aside class="blog-sidebar">
+      <% if(related.length > 0) { %><div class="sidebar-card"><h3>Related Posts</h3><ul class="related-list">
+        <% related.forEach(function(r) { %><li><a href="/blog/<%= r.slug %>"><%= r.title %></a></li><% }); %>
+      </ul></div><% } %>
+      <div class="sidebar-card"><h3>Need Help?</h3><p>Looking for property in Lagos?</p><a href="/contact" class="btn btn-gold btn-block">Contact Us</a></div>
+    </aside>
+  </div>
+</div></section>

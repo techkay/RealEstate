@@ -1,0 +1,22 @@
+<% layout('admin/layout') -%>
+<div class="admin-page-header"><h1>Properties</h1><a href="/admin/properties/new" class="btn btn-gold"><i class="fas fa-plus"></i> Add Property</a></div>
+<div class="admin-card">
+  <% if(properties.length === 0) { %><p class="empty-text">No properties yet.</p><% } else { %>
+  <div class="table-wrap"><table class="admin-table"><thead><tr><th>Title</th><th>Type</th><th>Listing</th><th>Price</th><th>Neighborhood</th><th>Status</th><th>Actions</th></tr></thead><tbody>
+    <% properties.forEach(function(p) { %>
+    <tr>
+      <td><strong><%= p.title %></strong><% if(p.featured) { %> <span class="badge-featured">★</span><% } %></td>
+      <td><%= p.property_type %></td>
+      <td><span class="status-badge status-<%= p.listing_type %>"><%= p.listing_type %></span></td>
+      <td><%= formatPrice(p.price) %></td>
+      <td><%= p.neighborhood %></td>
+      <td><span class="status-badge status-<%= p.status %>"><%= p.status %></span></td>
+      <td class="actions">
+        <a href="/properties/<%= p.slug %>" class="btn-icon" title="View"><i class="fas fa-eye"></i></a>
+        <a href="/admin/properties/edit/<%= p.id %>" class="btn-icon" title="Edit"><i class="fas fa-edit"></i></a>
+        <form method="POST" action="/admin/properties/delete/<%= p.id %>" style="display:inline" onsubmit="return confirm('Delete this property?')"><button type="submit" class="btn-icon btn-danger" title="Delete"><i class="fas fa-trash"></i></button></form>
+      </td>
+    </tr>
+    <% }); %>
+  </tbody></table></div><% } %>
+</div>

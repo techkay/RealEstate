@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title><%= title %></title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body class="admin-body">
+  <aside class="admin-sidebar" id="adminSidebar">
+    <div class="sidebar-logo"><a href="/admin"><span class="logo-icon"><i class="fas fa-building"></i></span>Lagos<span class="accent">Homes</span></a></div>
+    <nav class="sidebar-nav">
+      <a href="/admin" class="sidebar-link <%= currentPath==='/admin'?'active':'' %>"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+      <a href="/admin/properties" class="sidebar-link <%= currentPath.includes('/admin/properties')?'active':'' %>"><i class="fas fa-home"></i> Properties</a>
+      <a href="/admin/neighborhoods" class="sidebar-link <%= currentPath.includes('/admin/neighborhoods')?'active':'' %>"><i class="fas fa-map-marker-alt"></i> Areas</a>
+      <a href="/admin/blog" class="sidebar-link <%= currentPath.includes('/admin/blog')?'active':'' %>"><i class="fas fa-newspaper"></i> Blog Posts</a>
+      <a href="/admin/inquiries" class="sidebar-link <%= currentPath.includes('/admin/inquiries')?'active':'' %>"><i class="fas fa-envelope"></i> Inquiries</a>
+    </nav>
+    <div class="sidebar-bottom">
+      <a href="/" class="sidebar-link"><i class="fas fa-globe"></i> View Site</a>
+      <a href="/admin/logout" class="sidebar-link"><i class="fas fa-sign-out-alt"></i> Logout</a>
+    </div>
+  </aside>
+  <div class="admin-main">
+    <header class="admin-header">
+      <button class="sidebar-toggle" id="sidebarToggle"><i class="fas fa-bars"></i></button>
+      <div class="admin-user"><i class="fas fa-user-circle"></i> <%= adminUser %></div>
+    </header>
+    <div class="admin-content"><%- body %></div>
+  </div>
+  <script>
+    document.getElementById('sidebarToggle').addEventListener('click',function(){document.getElementById('adminSidebar').classList.toggle('open');});
+  </script>
+</body>
+</html>

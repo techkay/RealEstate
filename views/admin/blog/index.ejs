@@ -1,0 +1,17 @@
+<% layout('admin/layout') -%>
+<div class="admin-page-header"><h1>Blog Posts</h1><a href="/admin/blog/new" class="btn btn-gold"><i class="fas fa-plus"></i> New Post</a></div>
+<div class="admin-card">
+  <% if(posts.length === 0) { %><p class="empty-text">No posts yet.</p><% } else { %>
+  <table class="admin-table"><thead><tr><th>Title</th><th>Status</th><th>Date</th><th>Actions</th></tr></thead><tbody>
+    <% posts.forEach(function(p) { %>
+    <tr><td><strong><%= p.title %></strong></td>
+      <td><span class="status-badge status-<%= p.published?'available':'draft' %>"><%= p.published?'Published':'Draft' %></span></td>
+      <td><%= new Date(p.created_at).toLocaleDateString() %></td>
+      <td class="actions">
+        <% if(p.published) { %><a href="/blog/<%= p.slug %>" class="btn-icon" title="View"><i class="fas fa-eye"></i></a><% } %>
+        <a href="/admin/blog/edit/<%= p.id %>" class="btn-icon" title="Edit"><i class="fas fa-edit"></i></a>
+        <form method="POST" action="/admin/blog/delete/<%= p.id %>" style="display:inline" onsubmit="return confirm('Delete?')"><button class="btn-icon btn-danger"><i class="fas fa-trash"></i></button></form>
+      </td></tr>
+    <% }); %>
+  </tbody></table><% } %>
+</div>

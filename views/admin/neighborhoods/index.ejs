@@ -1,0 +1,49 @@
+<% layout('admin/layout') -%>
+<div class="admin-page-header">
+  <h1>Manage Areas / Neighborhoods</h1>
+</div>
+
+<div class="admin-grid">
+  <div class="admin-card">
+    <div class="card-header">
+      <h3>Add New Area</h3>
+    </div>
+    <form method="POST" action="/admin/neighborhoods/new" class="admin-form">
+      <div class="form-group">
+        <label>Area Name</label>
+        <input type="text" name="name" placeholder="e.g., Ikoyi, Lekki Phase 1" required>
+      </div>
+      <button type="submit" class="btn btn-gold">Add Area</button>
+    </form>
+  </div>
+
+  <div class="admin-card">
+    <div class="card-header">
+      <h3>Existing Areas</h3>
+    </div>
+    <% if(neighborhoods.length === 0) { %>
+      <p class="empty-text">No areas added yet.</p>
+    <% } else { %>
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th width="100">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% neighborhoods.forEach(function(n) { %>
+          <tr>
+            <td><strong><%= n.name %></strong></td>
+            <td class="actions">
+              <form method="POST" action="/admin/neighborhoods/delete/<%= n.id %>" style="display:inline" onsubmit="return confirm('Delete this area? It will not update properties already using it.')">
+                <button type="submit" class="btn-icon btn-danger" title="Delete"><i class="fas fa-trash"></i></button>
+              </form>
+            </td>
+          </tr>
+          <% }); %>
+        </tbody>
+      </table>
+    <% } %>
+  </div>
+</div>

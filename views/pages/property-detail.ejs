@@ -1,0 +1,89 @@
+<% layout('layouts/main') -%>
+
+<section class="property-detail">
+  <div class="container">
+    <!-- Gallery -->
+    <div class="detail-gallery">
+      <% const imgs = JSON.parse(property.images); %>
+      <div class="gallery-main">
+        <img src="<%= imgs[0] || '/images/placeholder.jpg' %>" alt="<%= property.title %>" id="mainImage">
+      </div>
+      <% if(imgs.length > 1) { %>
+      <div class="gallery-thumbs">
+        <% imgs.forEach(function(img, i) { %><img src="<%= img %>" alt="Photo <%= i+1 %>" onclick="document.getElementById('mainImage').src='<%= img %>'" class="<%= i===0?'active':'' %>"><% }); %>
+      </div>
+      <% } %>
+    </div>
+
+    <div class="detail-layout">
+      <!-- Main Info -->
+      <div class="detail-main">
+        <div class="detail-header">
+          <div>
+            <span class="property-badge badge-<%= property.listing_type %>" style="margin-bottom:.5rem;display:inline-block"><%= property.listing_type==='sale'?'For Sale':property.listing_type==='rent'?'For Rent':'For Lease' %></span>
+            <h1><%= property.title %></h1>
+            <p class="property-location"><i class="fas fa-map-marker-alt"></i> <%= property.address %>, <%= property.neighborhood %>, Lagos</p>
+          </div>
+          <div class="detail-price"><%= formatPrice(property.price) %><% if(property.price_period) { %><span class="price-period">/<%= property.price_period.replace('per ','') %></span><% } %></div>
+        </div>
+
+        <div class="detail-stats">
+          <% if(property.bedrooms > 0) { %><div class="stat"><i class="fas fa-bed"></i><strong><%= property.bedrooms %></strong><span>Bedrooms</span></div><% } %>
+          <% if(property.bathrooms > 0) { %><div class="stat"><i class="fas fa-bath"></i><strong><%= property.bathrooms %></strong><span>Bathrooms</span></div><% } %>
+          <% if(property.toilets > 0) { %><div class="stat"><i class="fas fa-toilet"></i><strong><%= property.toilets %></strong><span>Toilets</span></div><% } %>
+          <% if(property.area_sqm > 0) { %><div class="stat"><i class="fas fa-ruler-combined"></i><strong><%= property.area_sqm %></strong><span>Sq. Meters</span></div><% } %>
+        </div>
+
+        <div class="detail-section"><h2>Description</h2><div class="detail-description"><%- property.description %></div></div>
+
+        <% const feats = JSON.parse(property.features); if(feats.length > 0) { %>
+        <div class="detail-section"><h2>Features & Amenities</h2>
+          <div class="features-list"><% feats.forEach(function(f) { %><span class="feature-tag"><i class="fas fa-check"></i> <%= f %></span><% }); %></div>
+        </div>
+        <% } %>
+      </div>
+
+      <!-- Sidebar -->
+      <aside class="detail-sidebar">
+        <div class="inquiry-card">
+          <h3>Interested in this property?</h3>
+          <p>Fill out the form below and we'll get back to you within 24 hours.</p>
+          <form action="/inquire/<%= property.id %>" method="POST" class="inquiry-form">
+            <input type="text" name="name" placeholder="Your Name *" required>
+            <input type="email" name="email" placeholder="Email Address *" required>
+            <input type="tel" name="phone" placeholder="Phone Number">
+            <textarea name="message" placeholder="I'm interested in this property..." rows="4"></textarea>
+            <button type="submit" class="btn btn-gold btn-block">Send Inquiry</button>
+          </form>
+          <div class="inquiry-alt">
+            <p>Or contact us directly:</p>
+            <a href="tel:+2348012345678" class="btn btn-outline btn-block"><i class="fas fa-phone"></i> +234 801 234 5678</a>
+            <a href="https://wa.me/2348012345678" class="btn btn-whatsapp btn-block"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Related -->
+    <% if(related.length > 0) { %>
+    <div class="detail-section" style="margin-top:3rem">
+      <h2>Similar Properties in <%= property.neighborhood %></h2>
+      <div class="property-grid" style="margin-top:1.5rem">
+        <% related.forEach(function(prop) { %>
+          <div class="property-card">
+            <div class="property-card-img">
+              <img src="<%= JSON.parse(prop.images)[0] || '/images/placeholder.jpg' %>" alt="<%= prop.title %>" loading="lazy">
+              <span class="property-badge badge-<%= prop.listing_type %>"><%= prop.listing_type==='sale'?'For Sale':prop.listing_type==='rent'?'For Rent':'For Lease' %></span>
+            </div>
+            <div class="property-card-body">
+              <div class="property-price"><%= formatPrice(prop.price) %></div>
+              <h3 class="property-card-title"><a href="/properties/<%= prop.slug %>"><%= prop.title %></a></h3>
+              <p class="property-location"><i class="fas fa-map-marker-alt"></i> <%= prop.neighborhood %></p>
+            </div>
+          </div>
+        <% }); %>
+      </div>
+    </div>
+    <% } %>
+  </div>
+</section>

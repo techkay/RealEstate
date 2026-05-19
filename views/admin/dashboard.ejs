@@ -1,0 +1,33 @@
+<% layout('admin/layout') -%>
+
+<div class="admin-page-header"><h1>Dashboard</h1><p>Welcome back, <%= adminUser %></p></div>
+
+<div class="stats-row">
+  <div class="admin-stat-card"><div class="stat-icon bg-blue"><i class="fas fa-home"></i></div><div><div class="stat-value"><%= stats.totalProperties %></div><div class="stat-label">Properties</div></div></div>
+  <div class="admin-stat-card"><div class="stat-icon bg-green"><i class="fas fa-check-circle"></i></div><div><div class="stat-value"><%= stats.activeListings %></div><div class="stat-label">Active Listings</div></div></div>
+  <div class="admin-stat-card"><div class="stat-icon bg-orange"><i class="fas fa-envelope"></i></div><div><div class="stat-value"><%= stats.totalInquiries %></div><div class="stat-label">Inquiries</div></div></div>
+  <div class="admin-stat-card"><div class="stat-icon bg-purple"><i class="fas fa-newspaper"></i></div><div><div class="stat-value"><%= stats.totalPosts %></div><div class="stat-label">Blog Posts</div></div></div>
+</div>
+
+<div class="admin-grid">
+  <div class="admin-card">
+    <div class="card-header"><h3>Recent Inquiries</h3><a href="/admin/inquiries" class="btn btn-sm">View All</a></div>
+    <% if(recentInquiries.length === 0) { %><p class="empty-text">No inquiries yet.</p><% } else { %>
+    <table class="admin-table"><thead><tr><th>Name</th><th>Email</th><th>Type</th><th>Status</th><th>Date</th></tr></thead><tbody>
+      <% recentInquiries.slice(0,5).forEach(function(inq) { %>
+      <tr><td><%= inq.name %></td><td><%= inq.email %></td><td><%= inq.inquiry_type %></td>
+        <td><span class="status-badge status-<%= inq.status %>"><%= inq.status %></span></td>
+        <td><%= new Date(inq.created_at).toLocaleDateString() %></td></tr>
+      <% }); %>
+    </tbody></table><% } %>
+  </div>
+  <div class="admin-card">
+    <div class="card-header"><h3>Quick Actions</h3></div>
+    <div class="quick-actions">
+      <a href="/admin/properties/new" class="quick-action"><i class="fas fa-plus"></i> Add Property</a>
+      <a href="/admin/blog/new" class="quick-action"><i class="fas fa-edit"></i> New Blog Post</a>
+      <a href="/admin/inquiries" class="quick-action"><i class="fas fa-envelope-open"></i> View Inquiries</a>
+      <a href="/" class="quick-action"><i class="fas fa-globe"></i> View Website</a>
+    </div>
+  </div>
+</div>

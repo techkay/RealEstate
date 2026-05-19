@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title><%= title %></title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body class="login-page">
+  <div class="login-container">
+    <div class="login-card">
+      <div class="login-logo"><span class="logo-icon"><i class="fas fa-building"></i></span><span>Lagos<span class="accent">Homes</span></span></div>
+      <h2>Admin Login</h2>
+      <% if(error) { %><div class="alert alert-error"><%= error %></div><% } %>
+      <form method="POST" action="/admin/login">
+        <div class="form-group"><label>Username</label><input type="text" name="username" required autofocus></div>
+        <div class="form-group"><label>Password</label><input type="password" name="password" required></div>
+        <button type="submit" class="btn btn-gold btn-block">Sign In</button>
+      </form>
+      <p class="login-footer"><a href="/">← Back to Website</a></p>
+    </div>
+  </div>
+</body>
+</html>

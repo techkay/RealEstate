@@ -1,0 +1,156 @@
+<% layout('layouts/main') -%>
+
+<!-- Hero Section -->
+<section class="hero">
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <h1 class="hero-title">Find Your Dream<br><span class="text-gold">Home in Lagos</span></h1>
+    <p class="hero-subtitle">Discover premium properties across Lagos's most prestigious neighborhoods</p>
+    <form class="hero-search" action="/properties" method="GET">
+      <div class="hero-search-inner">
+        <div class="search-field">
+          <select name="listing">
+            <option value="">Buy / Rent / Lease</option>
+            <option value="sale">For Sale</option>
+            <option value="rent">For Rent</option>
+            <option value="lease">For Lease</option>
+          </select>
+        </div>
+        <div class="search-field">
+          <select name="type">
+            <option value="">Property Type</option>
+            <option value="apartment">Apartment</option>
+            <option value="duplex">Duplex</option>
+            <option value="house">House</option>
+            <option value="land">Land</option>
+            <option value="commercial">Commercial</option>
+          </select>
+        </div>
+        <div class="search-field">
+          <input type="text" name="search" placeholder="Search location...">
+        </div>
+        <button type="submit" class="btn btn-gold"><i class="fas fa-search"></i> Search</button>
+      </div>
+    </form>
+  </div>
+  <div class="hero-stats">
+    <div class="hero-stat"><span class="hero-stat-num"><%= totalProps %>+</span><span>Properties</span></div>
+    <div class="hero-stat"><span class="hero-stat-num">12+</span><span>Neighborhoods</span></div>
+    <div class="hero-stat"><span class="hero-stat-num">500+</span><span>Happy Clients</span></div>
+  </div>
+</section>
+
+<!-- Featured Properties -->
+<section class="section" id="featured">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Featured</span>
+      <h2 class="section-title">Premium Properties</h2>
+      <p class="section-subtitle">Hand-picked luxury properties in Lagos's finest locations</p>
+    </div>
+    <div class="property-grid">
+      <% featured.forEach(function(prop) { %>
+        <div class="property-card" data-aos="fade-up">
+          <div class="property-card-img">
+            <img src="<%= JSON.parse(prop.images)[0] || '/images/placeholder.jpg' %>" alt="<%= prop.title %>" loading="lazy">
+            <span class="property-badge badge-<%= prop.listing_type %>"><%= prop.listing_type === 'sale' ? 'For Sale' : prop.listing_type === 'rent' ? 'For Rent' : 'For Lease' %></span>
+            <span class="property-type-badge"><%= prop.property_type %></span>
+          </div>
+          <div class="property-card-body">
+            <div class="property-price"><%= formatPrice(prop.price) %><% if(prop.price_period) { %><span class="price-period">/<%= prop.price_period.replace('per ','') %></span><% } %></div>
+            <h3 class="property-card-title"><a href="/properties/<%= prop.slug %>"><%= prop.title %></a></h3>
+            <p class="property-location"><i class="fas fa-map-marker-alt"></i> <%= prop.neighborhood %>, Lagos</p>
+            <div class="property-features">
+              <% if(prop.bedrooms > 0) { %><span><i class="fas fa-bed"></i> <%= prop.bedrooms %> Beds</span><% } %>
+              <% if(prop.bathrooms > 0) { %><span><i class="fas fa-bath"></i> <%= prop.bathrooms %> Baths</span><% } %>
+              <% if(prop.area_sqm > 0) { %><span><i class="fas fa-ruler-combined"></i> <%= prop.area_sqm %> sqm</span><% } %>
+            </div>
+          </div>
+        </div>
+      <% }); %>
+    </div>
+    <div class="section-cta"><a href="/properties" class="btn btn-outline">View All Properties <i class="fas fa-arrow-right"></i></a></div>
+  </div>
+</section>
+
+<!-- Neighborhoods -->
+<section class="section section-dark" id="neighborhoods">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Explore</span>
+      <h2 class="section-title">Lagos Neighborhoods</h2>
+      <p class="section-subtitle">Discover properties in Lagos's most sought-after areas</p>
+    </div>
+    <div class="neighborhood-grid">
+      <% const areas = [
+        {name:'Lekki Phase 1', img:'/images/areas/lekki.jpg', desc:'Upscale living with modern amenities'},
+        {name:'Ikoyi', img:'/images/areas/ikoyi.jpg', desc:'Old money elegance and lagoon views'},
+        {name:'Victoria Island', img:'/images/areas/vi.jpg', desc:'Business hub and nightlife capital'},
+        {name:'Banana Island', img:'/images/areas/banana.jpg', desc:'Ultra-luxury waterfront estates'},
+        {name:'Ajah', img:'/images/areas/ajah.jpg', desc:'Affordable luxury and family living'},
+        {name:'Ikeja GRA', img:'/images/areas/ikeja.jpg', desc:'Government reserved area prestige'}
+      ]; areas.forEach(function(area) { %>
+        <a href="/properties?neighborhood=<%= encodeURIComponent(area.name) %>" class="neighborhood-card">
+          <img src="<%= area.img %>" alt="<%= area.name %>" loading="lazy">
+          <div class="neighborhood-overlay">
+            <h3><%= area.name %></h3>
+            <p><%= area.desc %></p>
+          </div>
+        </a>
+      <% }); %>
+    </div>
+  </div>
+</section>
+
+<!-- Why Choose Us -->
+<section class="section" id="why-us">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Why Us</span>
+      <h2 class="section-title">Why Choose LagosHomes</h2>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card"><div class="feature-icon"><i class="fas fa-shield-alt"></i></div><h3>Verified Properties</h3><p>Every listing is verified with proper documentation — C of O, Governor's Consent, and Survey Plans.</p></div>
+      <div class="feature-card"><div class="feature-icon"><i class="fas fa-handshake"></i></div><h3>Expert Guidance</h3><p>Our experienced agents guide you through every step, from search to keys handover.</p></div>
+      <div class="feature-card"><div class="feature-icon"><i class="fas fa-map-marked-alt"></i></div><h3>Local Expertise</h3><p>Deep knowledge of every Lagos neighborhood — we know the market inside out.</p></div>
+      <div class="feature-card"><div class="feature-icon"><i class="fas fa-tags"></i></div><h3>Best Value</h3><p>Competitive pricing with no hidden fees. We negotiate the best deals for our clients.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Latest Blog -->
+<% if(blogPosts.length > 0) { %>
+<section class="section section-light" id="blog-section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Insights</span>
+      <h2 class="section-title">Latest From Our Blog</h2>
+    </div>
+    <div class="blog-grid">
+      <% blogPosts.forEach(function(post) { %>
+        <div class="blog-card">
+          <div class="blog-card-img"><img src="<%= post.cover_image || '/images/placeholder.jpg' %>" alt="<%= post.title %>" loading="lazy"></div>
+          <div class="blog-card-body">
+            <span class="blog-date"><i class="far fa-calendar"></i> <%= new Date(post.created_at).toLocaleDateString('en-NG', {year:'numeric',month:'long',day:'numeric'}) %></span>
+            <h3><a href="/blog/<%= post.slug %>"><%= post.title %></a></h3>
+            <p><%= post.excerpt %></p>
+            <a href="/blog/<%= post.slug %>" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+      <% }); %>
+    </div>
+  </div>
+</section>
+<% } %>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="container">
+    <h2>Ready to Find Your Perfect Property?</h2>
+    <p>Let us help you discover the ideal home, investment, or commercial space in Lagos.</p>
+    <div class="cta-buttons">
+      <a href="/properties" class="btn btn-gold">Browse Properties</a>
+      <a href="/contact" class="btn btn-outline-white">Contact Us</a>
+    </div>
+  </div>
+</section>

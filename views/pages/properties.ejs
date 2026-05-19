@@ -1,0 +1,92 @@
+<% layout('layouts/main') -%>
+
+<section class="page-header">
+  <div class="container">
+    <h1>Properties</h1>
+    <p>Explore our curated selection of premium Lagos properties</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="properties-layout">
+      <!-- Filters Sidebar -->
+      <aside class="filters-sidebar" id="filtersSidebar">
+        <div class="filters-header"><h3><i class="fas fa-filter"></i> Filters</h3><button class="filters-close" id="filtersClose"><i class="fas fa-times"></i></button></div>
+        <form action="/properties" method="GET" class="filter-form">
+          <div class="filter-group"><label>Listing Type</label>
+            <select name="listing"><option value="">All</option>
+              <option value="sale" <%= filters.listing==='sale'?'selected':'' %>>For Sale</option>
+              <option value="rent" <%= filters.listing==='rent'?'selected':'' %>>For Rent</option>
+              <option value="lease" <%= filters.listing==='lease'?'selected':'' %>>For Lease</option>
+            </select></div>
+          <div class="filter-group"><label>Property Type</label>
+            <select name="type"><option value="">All Types</option>
+              <option value="apartment" <%= filters.type==='apartment'?'selected':'' %>>Apartment</option>
+              <option value="duplex" <%= filters.type==='duplex'?'selected':'' %>>Duplex</option>
+              <option value="house" <%= filters.type==='house'?'selected':'' %>>House</option>
+              <option value="land" <%= filters.type==='land'?'selected':'' %>>Land</option>
+              <option value="commercial" <%= filters.type==='commercial'?'selected':'' %>>Commercial</option>
+            </select></div>
+          <div class="filter-group"><label>Neighborhood</label>
+            <select name="neighborhood"><option value="">All Areas</option>
+              <% neighborhoods.forEach(function(n) { %><option value="<%= n.neighborhood %>" <%= filters.neighborhood===n.neighborhood?'selected':'' %>><%= n.neighborhood %></option><% }); %>
+            </select></div>
+          <div class="filter-group"><label>Min Bedrooms</label>
+            <select name="bedrooms"><option value="">Any</option>
+              <option value="1" <%= filters.bedrooms==='1'?'selected':'' %>>1+</option>
+              <option value="2" <%= filters.bedrooms==='2'?'selected':'' %>>2+</option>
+              <option value="3" <%= filters.bedrooms==='3'?'selected':'' %>>3+</option>
+              <option value="4" <%= filters.bedrooms==='4'?'selected':'' %>>4+</option>
+              <option value="5" <%= filters.bedrooms==='5'?'selected':'' %>>5+</option>
+            </select></div>
+          <div class="filter-group"><label>Search</label>
+            <input type="text" name="search" placeholder="Location, title..." value="<%= filters.search || '' %>">
+          </div>
+          <button type="submit" class="btn btn-gold btn-block">Apply Filters</button>
+          <a href="/properties" class="btn btn-outline btn-block" style="margin-top:.5rem">Clear</a>
+        </form>
+      </aside>
+
+      <!-- Properties Grid -->
+      <div class="properties-main">
+        <div class="properties-toolbar">
+          <span class="results-count"><strong><%= total %></strong> properties found</span>
+          <button class="btn-filter-toggle" id="filterToggle"><i class="fas fa-filter"></i> Filters</button>
+        </div>
+        <% if(properties.length === 0) { %>
+          <div class="empty-state"><i class="fas fa-search"></i><h3>No properties found</h3><p>Try adjusting your filters or search terms.</p></div>
+        <% } else { %>
+        <div class="property-grid">
+          <% properties.forEach(function(prop) { %>
+            <div class="property-card">
+              <div class="property-card-img">
+                <img src="<%= JSON.parse(prop.images)[0] || '/images/placeholder.jpg' %>" alt="<%= prop.title %>" loading="lazy">
+                <span class="property-badge badge-<%= prop.listing_type %>"><%= prop.listing_type==='sale'?'For Sale':prop.listing_type==='rent'?'For Rent':'For Lease' %></span>
+                <span class="property-type-badge"><%= prop.property_type %></span>
+              </div>
+              <div class="property-card-body">
+                <div class="property-price"><%= formatPrice(prop.price) %><% if(prop.price_period) { %><span class="price-period">/<%= prop.price_period.replace('per ','') %></span><% } %></div>
+                <h3 class="property-card-title"><a href="/properties/<%= prop.slug %>"><%= prop.title %></a></h3>
+                <p class="property-location"><i class="fas fa-map-marker-alt"></i> <%= prop.neighborhood %>, Lagos</p>
+                <div class="property-features">
+                  <% if(prop.bedrooms > 0) { %><span><i class="fas fa-bed"></i> <%= prop.bedrooms %></span><% } %>
+                  <% if(prop.bathrooms > 0) { %><span><i class="fas fa-bath"></i> <%= prop.bathrooms %></span><% } %>
+                  <% if(prop.area_sqm > 0) { %><span><i class="fas fa-ruler-combined"></i> <%= prop.area_sqm %> sqm</span><% } %>
+                </div>
+              </div>
+            </div>
+          <% }); %>
+        </div>
+        <% if(totalPages > 1) { %>
+        <div class="pagination">
+          <% for(let i=1; i<=totalPages; i++) { %>
+            <a href="/properties?page=<%= i %>&listing=<%= filters.listing||'' %>&type=<%= filters.type||'' %>&neighborhood=<%= filters.neighborhood||'' %>&bedrooms=<%= filters.bedrooms||'' %>&search=<%= filters.search||'' %>" class="page-link <%= currentPage===i?'active':'' %>"><%= i %></a>
+          <% } %>
+        </div>
+        <% } %>
+        <% } %>
+      </div>
+    </div>
+  </div>
+</section>

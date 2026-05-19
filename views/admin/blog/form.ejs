@@ -1,0 +1,15 @@
+<% layout('admin/layout') -%>
+<div class="admin-page-header"><h1><%= post ? 'Edit' : 'New' %> Blog Post</h1><a href="/admin/blog" class="btn btn-outline">← Back</a></div>
+<% if(error) { %><div class="alert alert-error"><%= error %></div><% } %>
+<div class="admin-card">
+  <form method="POST" action="/admin/blog/<%= post ? 'edit/'+post.id : 'new' %>" enctype="multipart/form-data" class="admin-form">
+    <div class="form-group"><label>Title *</label><input type="text" name="title" value="<%= post ? post.title : '' %>" required></div>
+    <div class="form-group"><label>Excerpt</label><textarea name="excerpt" rows="3"><%= post ? post.excerpt : '' %></textarea></div>
+    <div class="form-group"><label>Content</label><textarea name="content" rows="15"><%= post ? post.content : '' %></textarea></div>
+    <div class="form-group"><label>Cover Image</label><input type="file" name="cover_image" accept="image/*">
+      <% if(post && post.cover_image) { %><input type="hidden" name="existing_cover" value="<%= post.cover_image %>"><div class="current-images"><img src="<%= post.cover_image %>" class="thumb"></div><% } %>
+    </div>
+    <div class="form-group"><label class="checkbox-label"><input type="checkbox" name="published" value="1" <%= post && post.published?'checked':'' %>> Published</label></div>
+    <button type="submit" class="btn btn-gold"><i class="fas fa-save"></i> Save Post</button>
+  </form>
+</div>
